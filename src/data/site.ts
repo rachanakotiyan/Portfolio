@@ -14,7 +14,7 @@ export const site = {
     { label: "lab", href: "/lab" }
   ],
   links: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" }
+    { label: "GitHub", href: "https://github.com/rachanakotiyan" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/rachana-kotiyan-b92b99368/" }
   ]
 };
