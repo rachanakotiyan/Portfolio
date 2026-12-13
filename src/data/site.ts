@@ -1,5 +1,5 @@
 export const site = {
-  name: "Your Name",
+  name: "Rachana Kotiyan",
   role: "Designer & developer",
   tagline: "Making useful things for curious people.",
   location: "Somewhere, Earth",
