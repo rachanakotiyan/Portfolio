@@ -1,24 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
-import MotifCanvas from "../components/MotifCanvas.astro";
 import { site } from "../data/site";
 ---
 
 <Base title={`About — ${site.name}`}>
   <article class="page about-page">
-    <div class="about-header">
-      <div class="about-heading-group">
-        <p class="eyebrow">~/about</p>
-        <h1>A little about me.</h1>
-        <p class="hero-copy">I’m a designer and developer interested in the useful, the playful, and the things that make daily life a little better.</p>
-      </div>
-      <div class="about-flourish">
-        <MotifCanvas motif="sparkles" opacity={0.92} parallax={3} />
-      </div>
+    <div class="page-intro">
+      <p class="eyebrow">~/about</p>
+      <h1>A little about me.</h1>
+      <p>I’m a designer and developer interested in the useful, the playful, and the things that make daily life a little better.</p>
     </div>
-
-    <!-- PLACEHOLDER: About-page character slot (do not build yet) -->
-    <div class="about-character-slot" data-character-slot aria-hidden="true"></div>
 
     <div class="divider" aria-hidden="true">{"─".repeat(80)}</div>
     <h2>How I work</h2>

@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import MotifCanvas from "../../components/MotifCanvas.astro";
 import NowPlaying from "../../components/lab/NowPlaying.astro";
 import Guestbook from "../../components/lab/Guestbook.astro";
 import Updates from "../../components/lab/Updates.astro";
@@ -9,15 +8,10 @@ import { site } from "../../data/site";
 
 <Base title={`Lab — ${site.name}`}>
   <section class="page lab-page">
-    <div class="lab-intro-wrap">
-      <div class="lab-galaxy-bg" aria-hidden="true">
-        <MotifCanvas motif="galaxy" opacity={0.38} parallax={3} />
-      </div>
-      <div class="page-intro lab-intro-text">
-        <p class="eyebrow">~/lab</p>
-        <h1>The back room.</h1>
-        <p>Little experiments, current listens, and things that are still taking shape.</p>
-      </div>
+    <div class="page-intro">
+      <p class="eyebrow">~/lab</p>
+      <h1>The back room.</h1>
+      <p>Little experiments, current listens, and things that are still taking shape.</p>
     </div>
 
     <div class="lab-grid">

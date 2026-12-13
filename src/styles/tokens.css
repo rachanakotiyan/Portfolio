@@ -16,31 +16,6 @@
   --indigo: #5b5fd6;
   --glow: 0 0 14px rgb(183 156 255 / 0.55);
 
-  /* motif palette (all >= ~3:1 contrast against --bg at rest) */
-  --mirrorball-main: #e8e8ec;
-  --mirrorball-glint: #a9d6ff;
-
-  --koi-pearl: #f1ede6;
-  --koi-lilac: #b79cff;
-  --koi-outline: #d8ccff;
-  --koi-vermilion: #ff5a4a; /* the ONLY red on the whole site */
-  --koi-bamboo: #6fb7b0;
-
-  --sun-gold: #f2d98d;
-
-  --star-lilac: #cdbcff;
-  --star-indigo: #5b5fd6;
-
-  --notes-teal: #7fd4d0;
-  --notes-staff: #487e7c;
-  --notes-star: #fff6dc;
-
-  --galaxy-core: #ffffff;
-  --galaxy-outer: #8e9bff;
-
-  --wings-silver: #e8e8ec;
-  --sparkle-silver: #e8e8ec;
-
   /* type */
   --mono: "JetBrains Mono Variable", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 
