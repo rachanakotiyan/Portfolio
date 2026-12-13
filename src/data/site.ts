@@ -3,7 +3,7 @@ export const site = {
   role: "Designer & developer",
   tagline: "Making useful things for curious people.",
   location: "Somewhere, Earth",
-  email: "hello@example.com",
+  email: "rachanakotiyan19@gmail.com",
   // "writing" is intentionally left out of the nav until you have a post ready.
   // The /writing pages still exist; add { label: "writing", href: "/writing" } to show it.
   // Contact comes before lab on purpose: contact matters more.
