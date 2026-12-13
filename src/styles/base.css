@@ -18,17 +18,31 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+  Page shell: header, a main area that takes whatever height is left, and the
+  footer. Short pages fill the screen exactly (no scrollbar); long pages grow
+  and scroll normally.
+*/
 body {
   position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   max-width: var(--content);
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: 0 var(--space);
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.9rem;
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 /* Plain dark gradient background */
@@ -85,13 +99,15 @@ h3 {
   line-height: 1.15;
 }
 
+/* Headings shrink with the screen height too, so short pages keep fitting. */
 h1 {
-  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  margin-bottom: 0.6em;
+  font-size: clamp(1.9rem, min(6vw, 8dvh), 3.6rem);
   letter-spacing: -0.04em;
 }
 
 h2 {
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-size: clamp(1.3rem, min(4vw, 5dvh), 2rem);
   letter-spacing: -0.03em;
 }
 
@@ -108,13 +124,21 @@ img {
   text-transform: uppercase;
 }
 
+/*
+  A page fills the space between header and footer and centres its content
+  vertically when there is room. When the content is taller it simply grows.
+*/
 .page {
-  padding: clamp(3rem, 10vw, 8rem) 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(1rem, 4dvh, 3rem);
 }
 
 .page-intro {
   max-width: var(--measure);
-  margin-bottom: 4rem;
+  margin-bottom: clamp(0.75rem, 3dvh, 2rem);
 }
 
 .page-intro p {

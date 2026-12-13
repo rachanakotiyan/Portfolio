@@ -1,5 +1,6 @@
 ---
 import Base from "./Base.astro";
+import Prompt from "../components/Prompt.astro";
 import Divider from "../components/Divider.astro";
 import { site } from "../data/site";
 const { title, description, date } = Astro.props;
@@ -7,6 +8,7 @@ const { title, description, date } = Astro.props;
 
 <Base title={`${title} — ${site.name}`} description={description}>
   <article class="page prose">
+    <Prompt cmd="cat post.md" />
     <p class="eyebrow"><a href="/writing">~/writing</a>{date && ` / ${date.toLocaleDateString("en", { dateStyle: "long" })}`}</p>
     <h1>{title}</h1>
     <p class="hero-copy">{description}</p>

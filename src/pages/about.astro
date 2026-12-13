@@ -1,19 +1,26 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Base from "../layouts/Base.astro";
+import Prompt from "../components/Prompt.astro";
+import Divider from "../components/Divider.astro";
 import { site } from "../data/site";
+
+// Only show the résumé link once public/resume.pdf actually exists.
+const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
 ---
 
 <Base title={`About — ${site.name}`}>
   <article class="page about-page">
     <div class="page-intro">
-      <p class="eyebrow">~/about</p>
+      <Prompt cmd="cat about.txt" />
       <h1>A little about me.</h1>
       <p>I’m a designer and developer interested in the useful, the playful, and the things that make daily life a little better.</p>
     </div>
 
-    <div class="divider" aria-hidden="true">{"─".repeat(80)}</div>
+    <Divider />
     <h2>How I work</h2>
     <p>I like clear questions, thoughtful details, and making things that last. This is a place to share a few experiments and projects along the way.</p>
-    <p><a href="/resume.pdf">View résumé →</a></p>
+    {hasResume && <p><a href="/resume.pdf">View résumé →</a></p>}
   </article>
 </Base>

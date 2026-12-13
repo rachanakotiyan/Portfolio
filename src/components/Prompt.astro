@@ -1,0 +1,6 @@
+---
+// A terminal-style prompt line, e.g. "$ cat about.txt" followed by a blinking cursor.
+const { cmd } = Astro.props;
+---
+
+<p class="prompt"><span class="ps" aria-hidden="true">$</span>{cmd}<span class="cursor" aria-hidden="true"></span></p>

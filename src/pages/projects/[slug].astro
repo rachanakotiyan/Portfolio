@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Prompt from "../../components/Prompt.astro";
 import Divider from "../../components/Divider.astro";
 import Tag from "../../components/Tag.astro";
 import { getCollection, render } from "astro:content";
@@ -17,29 +18,33 @@ const { title, description, date, status, role, stack, url, repo } = project.dat
 <Base title={`${title} — ${site.name}`} description={description}>
   <div class="page case-study">
     <article class="prose">
-      <p class="eyebrow"><a href="/projects">~/projects</a> / {date.getFullYear()}</p>
+      <Prompt cmd={`cat projects/${project.id}.md`} />
       <h1>{title}</h1>
       <p class="hero-copy">{description}</p>
       <Divider />
       <Content />
+      <p><a href="/projects">← all projects</a></p>
     </article>
 
     <aside class="case-side" aria-label="Project details">
-      <dl>
-        <dt>status</dt>
-        <dd><Tag status={status} /></dd>
-        {role && (<><dt>role</dt><dd>{role}</dd></>)}
-        {stack.length > 0 && (
-          <>
-            <dt>stack</dt>
-            <dd>
-              <ul>{stack.map((item) => <li>{item}</li>)}</ul>
-            </dd>
-          </>
-        )}
-        {url && (<><dt>live</dt><dd><a href={url} target="_blank" rel="noreferrer">visit site →</a></dd></>)}
-        {repo && (<><dt>code</dt><dd><a href={repo} target="_blank" rel="noreferrer">repository →</a></dd></>)}
-      </dl>
+      <fieldset class="panel">
+        <legend>details · {date.getFullYear()}</legend>
+        <dl>
+          <dt>status</dt>
+          <dd><Tag status={status} /></dd>
+          {role && (<><dt>role</dt><dd>{role}</dd></>)}
+          {stack.length > 0 && (
+            <>
+              <dt>stack</dt>
+              <dd>
+                <ul>{stack.map((item) => <li>{item}</li>)}</ul>
+              </dd>
+            </>
+          )}
+          {url && (<><dt>live</dt><dd><a href={url} target="_blank" rel="noreferrer">visit site →</a></dd></>)}
+          {repo && (<><dt>code</dt><dd><a href={repo} target="_blank" rel="noreferrer">repository →</a></dd></>)}
+        </dl>
+      </fieldset>
     </aside>
   </div>
 </Base>

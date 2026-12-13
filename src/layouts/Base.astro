@@ -2,11 +2,13 @@
 import "@fontsource-variable/jetbrains-mono";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import Boot from "../components/Boot.astro";
+import { site } from "../data/site";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/components.css";
 
-const { title = "Portfolio", description = "A portfolio of things made with care." } = Astro.props;
+const { title = site.name, description = `${site.role}. ${site.tagline}` } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 // Add public/images/og-image.jpg (1200x630) for link previews.
 const ogImage = Astro.site ? new URL("/images/og-image.jpg", Astro.site) : undefined;
@@ -28,9 +30,24 @@ const ogImage = Astro.site ? new URL("/images/og-image.jpg", Astro.site) : undef
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
     <title>{title}</title>
+    <!--
+      Decide before the first paint whether to show the welcome overlay:
+      only on the first page of a session, only on the home page, and never
+      with reduced motion. Everything is wrapped in try/catch (storage can be blocked).
+    -->
+    <script is:inline>
+      try {
+        var seen = sessionStorage.getItem("booted");
+        sessionStorage.setItem("booted", "1");
+        if (!seen && location.pathname === "/" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("booting");
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true"></div>
+    <Boot />
     <Nav />
     <main>
       <slot />

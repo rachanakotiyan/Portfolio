@@ -6,11 +6,12 @@ export const site = {
   email: "hello@example.com",
   // "writing" is intentionally left out of the nav until you have a post ready.
   // The /writing pages still exist; add { label: "writing", href: "/writing" } to show it.
+  // Contact comes before lab on purpose: contact matters more.
   nav: [
     { label: "about", href: "/about" },
     { label: "projects", href: "/projects" },
-    { label: "lab", href: "/lab" },
-    { label: "contact", href: "/contact" }
+    { label: "contact", href: "/contact" },
+    { label: "lab", href: "/lab" }
   ],
   links: [
     { label: "GitHub", href: "https://github.com/" },

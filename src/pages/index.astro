@@ -1,29 +1,42 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import Divider from "../components/Divider.astro";
-import ProjectRow from "../components/ProjectRow.astro";
-import { getCollection } from "astro:content";
+import Prompt from "../components/Prompt.astro";
 import { site } from "../data/site";
 
-const all = (await getCollection("projects")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featured = all.filter((project) => project.data.featured);
-const projects = (featured.length ? featured : all).slice(0, 3);
+// Put your photo at src/assets/profile.jpg (or .jpeg / .png / .webp). A portrait
+// crop (4:5) works best; a LinkedIn-style headshot is perfect. Until the file
+// exists, a placeholder silhouette is shown.
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/profile.{jpg,jpeg,png,webp}", { eager: true });
+const photo = Object.values(photos)[0]?.default;
 ---
 
 <Base title={`${site.name} — ${site.role}`} description={site.tagline}>
   <section class="home-hero" aria-label="Introduction">
-    <h1>{site.name}</h1>
-    <p class="home-role">{site.role}</p>
-    <p class="home-tagline">{site.tagline}</p>
-    <p class="hero-cta"><a href="/projects">Explore selected work →</a></p>
-  </section>
-
-  <Divider label="Selected work" />
-
-  <section aria-label="Selected projects">
-    <div class="cards">
-      {projects.map((project) => <ProjectRow project={project} href={`/projects/${project.id}`} />)}
+    <div class="home-copy">
+      <Prompt cmd="whoami" />
+      <h1>{site.name}</h1>
+      <p class="home-role">{site.role}</p>
+      <p class="home-tagline">{site.tagline}</p>
+      <p class="hero-cta"><a href="/projects">[ view projects ]</a></p>
     </div>
-    <p><a href="/projects">All projects →</a></p>
+
+    <fieldset class="panel portrait">
+      <legend>me.jpg</legend>
+      <div class="portrait-media">
+        {
+          photo ? (
+            <Image src={photo} alt={`Portrait of ${site.name}`} widths={[320, 480, 640]} sizes="(max-width: 48rem) 60vw, 26rem" loading="eager" />
+          ) : (
+            <div class="portrait-placeholder" role="img" aria-label="Portrait placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="50" cy="38" r="16" />
+                <path d="M18 92c2-20 16-30 32-30s30 10 32 30" />
+              </svg>
+            </div>
+          )
+        }
+      </div>
+    </fieldset>
   </section>
 </Base>

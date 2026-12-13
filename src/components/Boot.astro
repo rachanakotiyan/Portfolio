@@ -1,0 +1,45 @@
+---
+// Short boot-style welcome. It only shows on the first visit of a browser session
+// when that visit is the home page (see the inline script in Base.astro, which
+// adds the "booting" class before the page paints). Without JavaScript, or with
+// reduced motion, it never shows.
+---
+
+<div class="boot" data-boot role="dialog" aria-label="Welcome">
+  <ul class="boot-lines">
+    <li data-line><span class="dim">&gt;</span> booting portfolio v1.0</li>
+    <li data-line><span class="dim">&gt;</span> loading modules ........ <span class="ok">ok</span></li>
+    <li data-line><span class="dim">&gt;</span> mounting projects ...... <span class="ok">ok</span></li>
+    <li data-line><span class="dim">&gt;</span> establishing link ...... <span class="ok">ok</span></li>
+    <li data-line><span class="dim">&gt;</span> welcome, visitor.<span class="cursor" aria-hidden="true"></span></li>
+  </ul>
+  <p class="boot-hint"><span>press any key</span><button class="boot-skip" type="button" data-boot-skip>skip →</button></p>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const boot = document.querySelector<HTMLElement>("[data-boot]");
+
+  if (boot && root.classList.contains("booting")) {
+    const lines = boot.querySelectorAll<HTMLElement>("[data-line]");
+    const STEP = 340; // ms between lines, about 2.4s in total
+    let finished = false;
+    const timers: number[] = [];
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach((id) => clearTimeout(id));
+      boot.classList.add("boot-out");
+      window.setTimeout(() => root.classList.remove("booting"), 360);
+    };
+
+    lines.forEach((line, index) => {
+      timers.push(window.setTimeout(() => line.classList.add("on"), 250 + index * STEP));
+    });
+    timers.push(window.setTimeout(finish, 250 + lines.length * STEP + 450));
+
+    window.addEventListener("keydown", finish, { once: true });
+    boot.addEventListener("click", finish, { once: true });
+  }
+</script>

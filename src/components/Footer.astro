@@ -1,9 +1,24 @@
 ---
 import { site } from "../data/site";
+
+const path = Astro.url.pathname === "/" ? "~/" : `~${Astro.url.pathname.replace(/\/$/, "")}`;
 ---
 
 <footer class="site-footer">
   <span>© {new Date().getFullYear()} {site.name}</span>
-  <span>Made slowly, with care.</span>
+  <span class="status" aria-hidden="true">
+    <span class="status-dot"></span>SYS: ACTIVE<span class="status-sep">·</span>{path}<span class="status-sep">·</span><span data-clock>--:--:--</span>
+  </span>
   <a href={`mailto:${site.email}`}>{site.email}</a>
 </footer>
+
+<script>
+  const clock = document.querySelector<HTMLElement>("[data-clock]");
+  if (clock) {
+    const tick = () => {
+      clock.textContent = new Date().toLocaleTimeString("en-GB");
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>
