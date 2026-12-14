@@ -22,7 +22,7 @@ export default function create() {
 
       const cx = g.W * 0.5;
       const cy = g.H * 0.5;
-      const radius = Math.min(g.W * 0.5, (g.H * 0.5) / 0.55) * 0.92;
+      const radius = Math.min(g.W * 0.42, (g.H * 0.42) / 0.5);
       const tilt = -0.46;
       const cosT = Math.cos(tilt);
       const sinT = Math.sin(tilt);
@@ -38,7 +38,7 @@ export default function create() {
         } else {
           r = 0.08 + 0.92 * rand() ** 0.78;
           const arm = rand() < 0.5 ? 0 : Math.PI;
-          th = arm + 4.4 * Math.sqrt(r) + gauss() * (0.24 - 0.08 * r);
+          th = arm + 5.2 * Math.sqrt(r) + gauss() * (0.22 - 0.08 * r);
           w = 0.5 + 0.55 * (1 - r);
           // Alternate teal & lilac lanes like the reference
           band = Math.sin(th * 2 + r * 6) > 0 ? 1 : 2;

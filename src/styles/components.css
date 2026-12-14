@@ -625,11 +625,12 @@ html.booting .boot {
 @media (max-width: 48rem) {
   .split {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    gap: 1.25rem;
   }
 
   .split > .motif {
-    height: clamp(7rem, 20dvh, 12rem);
+    height: clamp(8rem, 22dvh, 13rem);
+    margin-bottom: 0.5rem;
   }
 
   .motif-terminal {
