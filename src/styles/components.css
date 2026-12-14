@@ -271,7 +271,7 @@
 
 /* The portrait is sized from the screen height so the hero never forces a scroll. */
 .portrait {
-  --portrait-h: min(52dvh, 26rem);
+  --portrait-h: min(44dvh, 21rem);
   justify-self: end;
   width: min(100%, calc(var(--portrait-h) * 0.8 + 2rem));
   padding: 0.5rem;
@@ -323,7 +323,7 @@
   }
 
   .portrait {
-    --portrait-h: min(32dvh, 16rem);
+    --portrait-h: min(27dvh, 13.5rem);
     justify-self: start;
   }
 }
