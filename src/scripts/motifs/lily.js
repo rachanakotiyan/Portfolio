@@ -24,7 +24,7 @@ function sweep(u, from, to) {
 
 export default function create() {
   return {
-    cell: 9,
+    cell: 8,
     still: CYCLE * 0.6,
 
     setup() {},

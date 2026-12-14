@@ -1,7 +1,7 @@
 // Small helpers shared by the motifs.
 
 // tone numbers understood by the runtime
-export const T = { LILAC: 0, WHITE: 1, RED: 2, INDIGO: 3, MUTED: 4 };
+export const T = { LILAC: 0, WHITE: 1, RED: 2, INDIGO: 3, MUTED: 4, TEAL: 5 };
 
 export const TAU = Math.PI * 2;
 export const RAMP = " .:-=+*#%@";

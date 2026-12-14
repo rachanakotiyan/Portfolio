@@ -1,25 +1,25 @@
-// Soft chime sounds for the motifs.
-// Off by default. The footer toggle turns it on and the choice is remembered.
+// Soft, airy chime sounds for the motifs.
+// Off by default. The header toggle turns it on and the choice is remembered.
 // Browsers only allow audio after a click or key press on the page, so the
 // audio context is created on the first gesture (the toggle click counts).
 
 const KEY = "sound";
-// major pentatonic, in semitones above the base note: it never sounds sour
-const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
-const BASE = 523.25; // C5
+// major pentatonic in a light, high register (E5 upward)
+const SCALE = [0, 2, 4, 7, 9, 12, 14];
+const BASE = 659.25; // E5
 
 let ctx = null;
 let master = null;
 let send = null;
 let enabled = readPref();
-let step = 3;
+let step = 2;
 let lastPlay = 0;
 const listeners = new Set();
 
 function readPref() {
   try {
     return localStorage.getItem(KEY) === "on";
-  } catch (error) {
+  } catch {
     return false;
   }
 }
@@ -27,7 +27,7 @@ function readPref() {
 function writePref(value) {
   try {
     localStorage.setItem(KEY, value ? "on" : "off");
-  } catch (error) {}
+  } catch {}
 }
 
 function ensureContext() {
@@ -37,26 +37,26 @@ function ensureContext() {
   ctx = new AudioCtx();
 
   master = ctx.createGain();
-  master.gain.value = 0.55;
+  master.gain.value = 0.28;
   master.connect(ctx.destination);
 
-  // a soft, dark echo gives the notes their shimmer
-  const delay = ctx.createDelay(1);
-  delay.delayTime.value = 0.34;
+  // delicate, airy shimmer echo (high-passed so it never sounds muddy or heavy)
+  const delay = ctx.createDelay(0.5);
+  delay.delayTime.value = 0.18;
   const feedback = ctx.createGain();
-  feedback.gain.value = 0.36;
-  const tone = ctx.createBiquadFilter();
-  tone.type = "lowpass";
-  tone.frequency.value = 2200;
+  feedback.gain.value = 0.16;
+  const air = ctx.createBiquadFilter();
+  air.type = "highpass";
+  air.frequency.value = 600;
   const wet = ctx.createGain();
-  wet.gain.value = 0.5;
+  wet.gain.value = 0.22;
 
   send = ctx.createGain();
   send.connect(delay);
-  delay.connect(tone);
-  tone.connect(feedback);
+  delay.connect(air);
+  air.connect(feedback);
   feedback.connect(delay);
-  tone.connect(wet);
+  air.connect(wet);
   wet.connect(master);
   return ctx;
 }
@@ -94,12 +94,11 @@ export function armOnFirstGesture() {
   addEventListener("keydown", arm);
 }
 
-// One gentle bell note. The melody wanders up and down the scale a step or two
-// at a time, so moving the cursor around sounds like a little tune, not noise.
+// One light, crystalline bell note.
 export function play(force = false) {
   if (!enabled || !ctx || ctx.state !== "running") return;
   const now = ctx.currentTime;
-  if (!force && now - lastPlay < 0.14) return;
+  if (!force && now - lastPlay < 0.13) return;
   lastPlay = now;
 
   const moves = [-2, -1, -1, 1, 1, 2];
@@ -108,28 +107,27 @@ export function play(force = false) {
 
   const voice = ctx.createGain();
   voice.gain.setValueAtTime(0.0001, now);
-  voice.gain.exponentialRampToValueAtTime(0.11, now + 0.012);
-  voice.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+  voice.gain.exponentialRampToValueAtTime(0.06, now + 0.008);
+  voice.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
   voice.connect(master);
+
   const toEcho = ctx.createGain();
-  toEcho.gain.value = 0.7;
+  toEcho.gain.value = 0.45;
   voice.connect(toEcho);
   toEcho.connect(send);
 
-  // fundamental plus a quiet, slightly off octave: a bell-like sparkle
-  for (const [ratio, level, type] of [
-    [1, 1, "sine"],
-    [2.003, 0.28, "sine"],
-    [3.01, 0.08, "triangle"],
+  for (const [ratio, level] of [
+    [1, 1],
+    [2.004, 0.2],
   ]) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = type;
+    osc.type = "sine";
     osc.frequency.value = freq * ratio;
     gain.gain.value = level;
     osc.connect(gain);
     gain.connect(voice);
     osc.start(now);
-    osc.stop(now + 1.6);
+    osc.stop(now + 0.45);
   }
 }

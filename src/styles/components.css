@@ -24,6 +24,13 @@
   text-decoration: none;
 }
 
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -601,7 +608,6 @@ html.booting .boot {
 }
 
 .sound-toggle {
-  margin-left: 1rem;
   padding: 0;
   border: 0;
   background: none;

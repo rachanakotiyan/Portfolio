@@ -19,7 +19,7 @@ export default function create() {
   let stars = [];
 
   return {
-    cell: 12,
+    cell: 7,
     still: 3.2,
 
     setup(g) {

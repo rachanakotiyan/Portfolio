@@ -5,7 +5,7 @@ const UNITS = 4;
 
 export default function create() {
   return {
-    cell: 11,
+    cell: 9,
     still: 2.4,
 
     setup() {},

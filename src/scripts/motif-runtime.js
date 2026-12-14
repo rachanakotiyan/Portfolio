@@ -1,6 +1,6 @@
 // Draws the dot-matrix motifs. Each motif is a small function that places
-// characters on a grid; this file owns the canvas, the timing, the quiet
-// cursor glow and the hover chime.
+// characters on a grid; this file owns the canvas, the timing, the cursor
+// hover glow/ripple, and the hover chime.
 
 import { play as chime } from "./sound.js";
 
@@ -17,7 +17,7 @@ const instances = new Set();
 const pointer = { x: -1e5, y: -1e5, chimeX: -1e5, chimeY: -1e5, chimeAt: 0 };
 let pointerBound = false;
 
-const GLOW_RADIUS = 46; // px: a small, quiet halo around the cursor
+const GLOW_RADIUS = 68; // px: responsive halo & ripple around cursor
 const MIN_CHIME_DISTANCE = 56; // px of cursor travel between notes
 const MIN_CHIME_GAP = 190; // ms between notes
 
@@ -42,16 +42,23 @@ function bindPointer() {
 function readColors() {
   const style = getComputedStyle(document.documentElement);
   const get = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
-  // tone numbers used by the motifs: 0 lilac, 1 white, 2 red, 3 indigo, 4 muted
-  return [get("--lilac", "#b79cff"), get("--text", "#e8e8ec"), get("--red", "#ff5a70"), get("--indigo-soft", "#8087ff"), get("--muted", "#8a8a98")];
+  // tone numbers: 0 lilac, 1 white, 2 red, 3 indigo, 4 muted, 5 teal
+  return [
+    get("--lilac", "#b79cff"),
+    get("--text", "#e8e8ec"),
+    get("--red", "#ff5a70"),
+    get("--indigo-soft", "#8087ff"),
+    get("--muted", "#8a8a98"),
+    get("--teal", "#7fd4d0"),
+  ];
 }
 
 function makeGrid() {
   return {
     cols: 0,
     rows: 0,
-    W: 0, // width in column units
-    H: 0, // height in the same (square) units
+    W: 0,
+    H: 0,
     aspect: 2,
     ch: [],
     val: new Float32Array(0),
@@ -72,7 +79,6 @@ function makeGrid() {
       this.val.fill(0);
       this.z.fill(-Infinity);
     },
-    // x, y are in square units (so circles stay round); v is brightness 0..1
     plot(x, y, ch, v, tone = 0, z = 0) {
       this.plotCell(Math.floor(x), Math.floor(y / this.aspect), ch, v, tone, z);
     },
@@ -97,7 +103,7 @@ function mount(el, make) {
 
   const motif = make();
   const fontPx = motif.cell || 11;
-  const cw = fontPx * 0.6; // monospace advance
+  const cw = fontPx * 0.6;
   const rh = Math.round(fontPx * 1.2);
   const family = getComputedStyle(document.body).fontFamily;
   const colors = readColors();
@@ -139,21 +145,27 @@ function mount(el, make) {
 
   function paint() {
     const { cols, rows, ch, val, tone } = grid;
+    const width = cols * cw;
+    const height = rows * rh;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, cols * cw, rows * rh);
+    ctx.clearRect(0, 0, width, height);
     ctx.font = `${fontPx}px ${family}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // the cursor halo: cells close to the pointer get a touch brighter
     const rect = canvas.getBoundingClientRect();
     const lx = pointer.x - rect.left;
     const ly = pointer.y - rect.top;
-    const inside = !reducedMotion && lx >= -GLOW_RADIUS && ly >= -GLOW_RADIUS && lx <= rect.width + GLOW_RADIUS && ly <= rect.height + GLOW_RADIUS;
-    glow += ((inside ? 1 : 0) - glow) * 0.14;
-    const useGlow = glow > 0.02;
+    const inside =
+      !reducedMotion &&
+      lx >= -GLOW_RADIUS &&
+      ly >= -GLOW_RADIUS &&
+      lx <= rect.width + GLOW_RADIUS &&
+      ly <= rect.height + GLOW_RADIUS;
+    glow += ((inside ? 1 : 0) - glow) * 0.22;
+    const useGlow = glow > 0.015;
 
-    for (let pass = 0; pass < 5; pass++) {
+    for (let pass = 0; pass < colors.length; pass++) {
       ctx.fillStyle = colors[pass];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -161,20 +173,33 @@ function mount(el, make) {
           const v = val[i];
           if (v < 0.03) continue;
           let t = tone[i];
+          let glyph = ch[i];
           let alpha = Math.min(1, v) * maxAlpha;
-          if (useGlow && t !== 2) {
-            const dx = (c + 0.5) * cw - lx;
-            const dy = (r + 0.5) * rh - ly;
+          let px = (c + 0.5) * cw;
+          let py = (r + 0.5) * rh;
+
+          if (useGlow) {
+            const dx = px - lx;
+            const dy = py - ly;
             const d = Math.sqrt(dx * dx + dy * dy);
             if (d < GLOW_RADIUS) {
               const f = (1 - d / GLOW_RADIUS) ** 2 * glow;
-              alpha = Math.min(1, alpha * (1 + 0.55 * f) + 0.06 * f);
-              if (f > 0.3) t = 1;
+              alpha = Math.min(1, alpha + 0.55 * f);
+              if (t !== 2 && f > 0.2) t = 1;
+              if (d > 0.5) {
+                const push = f * 5.2;
+                px = Math.min(width - 2, Math.max(2, px + (dx / d) * push));
+                py = Math.min(height - 2, Math.max(2, py + (dy / d) * push));
+              }
+              if (f > 0.58 && (glyph === "." || glyph === ":" || glyph === "-")) {
+                glyph = "*";
+              }
             }
           }
+
           if (t !== pass) continue;
           ctx.globalAlpha = alpha;
-          ctx.fillText(ch[i], (c + 0.5) * cw, (r + 0.5) * rh);
+          ctx.fillText(glyph, px, py);
         }
       }
     }
@@ -196,13 +221,14 @@ function mount(el, make) {
     raf = requestAnimationFrame(loop);
   }
 
-  // Called on every mouse move: plays a soft note when the cursor drifts across the art.
   function hover() {
     if (!grid.cols || !visible) return;
     const rect = canvas.getBoundingClientRect();
     const lx = pointer.x - rect.left;
     const ly = pointer.y - rect.top;
-    if (lx < 0 || ly < 0 || lx > rect.width || ly > rect.height) return;
+    if (lx < -GLOW_RADIUS || ly < -GLOW_RADIUS || lx > rect.width + GLOW_RADIUS || ly > rect.height + GLOW_RADIUS) {
+      return;
+    }
     const now = performance.now();
     if (now - pointer.chimeAt < MIN_CHIME_GAP) return;
     if (Math.hypot(pointer.x - pointer.chimeX, pointer.y - pointer.chimeY) < MIN_CHIME_DISTANCE) return;
@@ -233,7 +259,9 @@ function mount(el, make) {
   }).observe(el);
   new ResizeObserver(resize).observe(el);
   document.addEventListener("visibilitychange", start);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw(reducedMotion ? motif.still || 0 : (performance.now() - t0) / 1000));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => draw(reducedMotion ? motif.still || 0 : (performance.now() - t0) / 1000));
+  }
   resize();
 }
 
