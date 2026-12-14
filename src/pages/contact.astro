@@ -2,20 +2,26 @@
 import Base from "../layouts/Base.astro";
 import Prompt from "../components/Prompt.astro";
 import Divider from "../components/Divider.astro";
+import Motif from "../components/Motif.astro";
 import { site } from "../data/site";
 ---
 
 <Base title={`Contact — ${site.name}`}>
   <section class="page">
-    <Prompt cmd="mail --to me" />
-    <h1>Have a good one in mind?</h1>
-    <p class="hero-copy">For collaborations, questions, or a simple hello, reach me by email.</p>
-    <p><a href={`mailto:${site.email}`}>{site.email} →</a></p>
-    <Divider />
-    <p>
-      {site.links.map((link, index) => (
-        <>{index > 0 && " / "}<a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></>
-      ))}
-    </p>
+    <div class="split" style="--motif-w: 26rem; --motif-h: min(40dvh, 16rem);">
+      <div>
+        <Prompt cmd="mail --to me" />
+        <h1>Have a good one in mind?</h1>
+        <p class="hero-copy">For collaborations, questions, or a simple hello, reach me by email.</p>
+        <p><a href={`mailto:${site.email}`}>{site.email} →</a></p>
+        <Divider />
+        <p>
+          {site.links.map((link, index) => (
+            <>{index > 0 && " / "}<a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></>
+          ))}
+        </p>
+      </div>
+      <Motif name="server" />
+    </div>
   </section>
 </Base>

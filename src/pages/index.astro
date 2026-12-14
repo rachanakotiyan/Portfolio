@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Prompt from "../components/Prompt.astro";
+import Motif from "../components/Motif.astro";
 import { site } from "../data/site";
 
 // Put your photo at src/assets/profile.jpg (or .jpeg / .png / .webp). A portrait
@@ -13,6 +14,7 @@ const photo = Object.values(photos)[0]?.default;
 
 <Base title={`${site.name} — ${site.role}`} description={site.tagline}>
   <section class="home-hero" aria-label="Introduction">
+    <Motif name="terminal" alpha={0.8} />
     <div class="home-copy">
       <Prompt cmd="whoami" />
       <h1>{site.name}</h1>

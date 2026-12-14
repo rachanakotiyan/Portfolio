@@ -1,0 +1,26 @@
+---
+// Turns the soft hover chimes on or off. Off by default; the choice is remembered.
+---
+
+<button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" aria-label="Toggle soft hover sounds">[ sound off ]</button>
+
+<script>
+  import { armOnFirstGesture, isEnabled, onChange, play, setEnabled } from "../scripts/sound.js";
+
+  const button = document.querySelector<HTMLButtonElement>("[data-sound-toggle]");
+  if (button) {
+    const sync = () => {
+      const on = isEnabled();
+      button.textContent = on ? "[ sound on ]" : "[ sound off ]";
+      button.setAttribute("aria-pressed", String(on));
+    };
+    sync();
+    armOnFirstGesture();
+    onChange(sync);
+    button.addEventListener("click", () => {
+      setEnabled(!isEnabled());
+      // a first note, so you can hear that it works
+      if (isEnabled()) setTimeout(() => play(true), 60);
+    });
+  }
+</script>

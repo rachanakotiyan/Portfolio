@@ -1,11 +1,12 @@
 ---
 import { site } from "../data/site";
+import SoundToggle from "./SoundToggle.astro";
 
 const path = Astro.url.pathname === "/" ? "~/" : `~${Astro.url.pathname.replace(/\/$/, "")}`;
 ---
 
 <footer class="site-footer">
-  <span>© {new Date().getFullYear()} {site.name}</span>
+  <span class="foot-left">© {new Date().getFullYear()} {site.name}<SoundToggle /></span>
   <span class="status" aria-hidden="true">
     <span class="status-dot"></span>SYS: ACTIVE<span class="status-sep">·</span>{path}<span class="status-sep">·</span><span data-clock>--:--:--</span>
   </span>

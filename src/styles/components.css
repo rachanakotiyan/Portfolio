@@ -264,7 +264,7 @@
 
 /* The portrait is sized from the screen height so the hero never forces a scroll. */
 .portrait {
-  --portrait-h: min(40dvh, 20rem);
+  --portrait-h: min(52dvh, 26rem);
   justify-self: end;
   width: min(100%, calc(var(--portrait-h) * 0.8 + 2rem));
   padding: 0.5rem;
@@ -316,7 +316,7 @@
   }
 
   .portrait {
-    --portrait-h: min(26dvh, 13rem);
+    --portrait-h: min(32dvh, 16rem);
     justify-self: start;
   }
 }
@@ -550,6 +550,91 @@ html.booting .boot {
   cursor: pointer;
 }
 
+/* ---------- motifs: dot-matrix art drawn on a canvas ---------- */
+
+.motif {
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.motif canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+}
+
+/* text on one side, art on the other */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--motif-w, 22rem));
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.split > .motif {
+  height: var(--motif-h, min(44dvh, 20rem));
+}
+
+/* home: the terminal text drifts quietly behind the portrait */
+.home-hero {
+  position: relative;
+}
+
+.home-copy,
+.portrait {
+  position: relative;
+  z-index: 1;
+}
+
+.motif-terminal {
+  position: absolute;
+  top: 0;
+  right: -1rem;
+  bottom: 0;
+  z-index: 0;
+  width: 60%;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 66% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 62% at 66% 50%, #000 30%, transparent 100%);
+}
+
+.sound-toggle {
+  margin-left: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible,
+.sound-toggle[aria-pressed="true"] {
+  color: var(--lilac);
+}
+
+@media (max-width: 48rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .split > .motif {
+    height: clamp(7rem, 20dvh, 12rem);
+  }
+
+  .motif-terminal {
+    top: auto;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: 55%;
+  }
+}
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 48rem) {
@@ -566,7 +651,8 @@ html.booting .boot {
   }
 
   .site-footer {
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
     font-size: 0.7rem;
   }
 }

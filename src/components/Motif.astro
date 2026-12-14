@@ -1,0 +1,15 @@
+---
+// A piece of dot-matrix art drawn on a canvas. Purely decorative.
+// name: terminal | pulsar | galaxy | lily | server
+// The size comes from CSS (see the .motif rules in components.css).
+const { name, alpha, class: className = "" } = Astro.props;
+---
+
+<div class:list={["motif", `motif-${name}`, className]} data-motif={name} data-alpha={alpha} aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<script>
+  import { mountAll } from "../scripts/motif-runtime.js";
+  mountAll();
+</script>
