@@ -16,6 +16,17 @@ let step = 2;
 let lastPlay = 0;
 const listeners = new Set();
 
+function notifyChange() {
+  for (const listener of listeners) listener(enabled);
+}
+
+addEventListener("storage", (event) => {
+  if (event.key !== KEY && event.key !== null) return;
+  enabled = event.newValue === "on";
+  if (enabled) wake();
+  notifyChange();
+});
+
 function readPref() {
   try {
     return localStorage.getItem(KEY) === "on";
@@ -79,13 +90,13 @@ export function setEnabled(value) {
   enabled = Boolean(value);
   writePref(enabled);
   if (enabled) wake();
-  for (const listener of listeners) listener(enabled);
+  notifyChange();
 }
 
 // Call once per page: if sound was left on, wake the audio on the first gesture.
 export function armOnFirstGesture() {
-  if (!enabled) return;
   const arm = () => {
+    if (!enabled) return;
     wake();
     removeEventListener("pointerdown", arm);
     removeEventListener("keydown", arm);

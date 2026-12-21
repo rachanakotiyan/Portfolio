@@ -7,20 +7,24 @@
 <script>
   import { armOnFirstGesture, isEnabled, onChange, play, setEnabled } from "../scripts/sound.js";
 
-  const button = document.querySelector<HTMLButtonElement>("[data-sound-toggle]");
-  if (button) {
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-sound-toggle]");
+  if (buttons.length) {
     const sync = () => {
       const on = isEnabled();
-      button.textContent = on ? "[ sound on ]" : "[ sound off ]";
-      button.setAttribute("aria-pressed", String(on));
+      for (const button of buttons) {
+        button.textContent = on ? "[ sound on ]" : "[ sound off ]";
+        button.setAttribute("aria-pressed", String(on));
+      }
     };
     sync();
     armOnFirstGesture();
     onChange(sync);
-    button.addEventListener("click", () => {
-      setEnabled(!isEnabled());
-      // a first note, so you can hear that it works
-      if (isEnabled()) setTimeout(() => play(true), 60);
-    });
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        setEnabled(!isEnabled());
+        // a first note, so you can hear that it works
+        if (isEnabled()) setTimeout(() => play(true), 60);
+      });
+    }
   }
 </script>
