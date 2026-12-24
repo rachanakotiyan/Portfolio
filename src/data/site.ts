@@ -13,8 +13,9 @@ export const site = {
     { label: "contact", href: "/contact" },
     { label: "lab", href: "/lab" }
   ],
-  links: [
-    { label: "GitHub", href: "https://github.com/rachanakotiyan" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/rachana-kotiyan-b92b99368/" }
-  ]
+links: [
+  { label: "GitHub", href: "https://github.com/rachanakotiyan" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/rachana-kotiyan-b92b99368/" },
+  { label: "Substack", href: "https://substack.com/@rachanakotiyan" }
+]
 };

@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, date, status, role, stack, url, repo } = project.data;
+const { title, description, date, status, role, stack, url, repo, pdf } = project.data;
 ---
 
 <Base title={`${title} — ${site.name}`} description={description}>
@@ -43,6 +43,7 @@ const { title, description, date, status, role, stack, url, repo } = project.dat
           )}
           {url && (<><dt>live</dt><dd><a href={url} target="_blank" rel="noreferrer">visit site →</a></dd></>)}
           {repo && (<><dt>code</dt><dd><a href={repo} target="_blank" rel="noreferrer">repository →</a></dd></>)}
+          {pdf && (<><dt>paper</dt><dd><a href={pdf} target="_blank" rel="noreferrer">view PDF →</a></dd></>)}
         </dl>
       </fieldset>
     </aside>
