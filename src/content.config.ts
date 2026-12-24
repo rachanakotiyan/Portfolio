@@ -8,7 +8,7 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    status: z.enum(["live", "wip", "archived"]).default("live"),
+    status: z.enum(["live", "wip", "archived", "presented"]).default("live"),
     featured: z.boolean().default(false),
     role: z.string().optional(),
     stack: z.array(z.string()).default([]),
