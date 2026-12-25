@@ -8,8 +8,7 @@ interface Props {
 }
 
 const { project, href } = Astro.props;
-const { title, description, status, stack, tags, date } = project.data;
-const labels = stack.length ? stack : tags;
+const { title, description, status, date } = project.data;
 ---
 
 <article class="card">
@@ -21,7 +20,6 @@ const labels = stack.length ? stack : tags;
   <p>{description}</p>
   <div class="card-meta">
     <Tag status={status} />
-    {labels.map((label) => <Tag label={label} />)}
     <span class="meta">{date.getFullYear()}</span>
   </div>
 </article>
