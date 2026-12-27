@@ -2,7 +2,7 @@
 title: Pangyo Flow
 description: "Lane-level forecasts for traffic speed, delay, and congestion."
 date: 2026-12-25
-status: wip
+status: live
 featured: true
 role: Full-stack and ML developer
 stack:
