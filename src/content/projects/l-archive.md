@@ -1,10 +1,12 @@
 ---
 title: "L-Archive: Strategic Intelligence Hub"
-description: "A Chicago crime-analytics dashboard that maps hotspots and compares forecast experiments against realistic baselines."
+description: "A Chicago crime dashboard for hotspots and baseline-tested forecasts."
 date: 2026-12-23
 status: wip
 featured: true
 role: Data and full-stack developer
+url: https://l-archive-demo.onrender.com/
+repo: https://github.com/rachanakotiyan/L-Archive-Strategic-Intelligence-Hub
 stack:
   - Python
   - pandas

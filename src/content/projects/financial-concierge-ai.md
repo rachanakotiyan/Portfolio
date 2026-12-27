@@ -1,6 +1,6 @@
 ---
 title: Financial Concierge AI
-description: A conversational AI financial assistant that builds user profiles and provides contextual guidance, market insights, and service recommendations.
+description: A conversational AI for personalized financial guidance and recommendations.
 date: 2026-12-24
 status: live
 featured: true

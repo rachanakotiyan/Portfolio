@@ -1,6 +1,6 @@
 ---
 title: SentryWatch
-description: A full-stack external attack-surface monitoring platform that scans digital assets and turns findings into prioritized security alerts.
+description: External attack-surface monitoring with prioritized security alerts.
 date: 2026-11-20
 status: live
 featured: true

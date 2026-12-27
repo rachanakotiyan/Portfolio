@@ -203,6 +203,10 @@
 .corner.br { bottom: -0.65em; right: -0.7ch; }
 
 .card h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
@@ -230,6 +234,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.1rem 0.5rem;
+  font-weight: 400;
 }
 
 /* ---------- home hero: text on the left, portrait on the right ---------- */

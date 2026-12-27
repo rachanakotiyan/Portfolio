@@ -16,10 +16,12 @@ const { title, description, status, date } = project.data;
   <span class="corner tr" aria-hidden="true">+</span>
   <span class="corner bl" aria-hidden="true">+</span>
   <span class="corner br" aria-hidden="true">+</span>
-  <h2><a href={href}>{title}</a></h2>
+  <h2>
+    <a href={href}>{title}</a>
+    <span class="card-meta">
+      <Tag status={status} />
+      <span class="meta">{date.getFullYear()}</span>
+    </span>
+  </h2>
   <p>{description}</p>
-  <div class="card-meta">
-    <Tag status={status} />
-    <span class="meta">{date.getFullYear()}</span>
-  </div>
 </article>

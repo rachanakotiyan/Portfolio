@@ -1,6 +1,6 @@
 ---
 title: Pangyo Flow
-description: "A lane-level traffic forecasting dashboard for predicting speed, delay, and congestion up to an hour ahead."
+description: "Lane-level forecasts for traffic speed, delay, and congestion."
 date: 2026-12-25
 status: wip
 featured: true
@@ -14,6 +14,7 @@ stack:
   - React
   - TypeScript
   - Recharts
+url: https://pangyo-flow-smart-traffic-platform.vercel.app/
 repo: https://github.com/rachanakotiyan/Pangyo-Flow-Smart-Traffic-Platform
 tags:
   - Machine Learning

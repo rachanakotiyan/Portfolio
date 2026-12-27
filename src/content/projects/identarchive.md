@@ -1,6 +1,6 @@
 ---
 title: IdentArchive
-description: "A case-management platform for missing-person reports, police review, and public case tracking."
+description: "Case management for missing-person reports and public case tracking."
 date: 2026-12-25
 status: wip
 featured: true
